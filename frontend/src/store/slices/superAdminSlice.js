@@ -1,10 +1,10 @@
-import axios from "axios";
-import { createSlice } from "@reduxjs/toolkit";
-import { toast } from "react-toastify";
-import { getAllAuctionItems } from "./auctionSlice";
+import axios from 'axios';
+import { createSlice } from '@reduxjs/toolkit';
+import { toast } from 'react-toastify';
+import { getAllAuctionItems } from './auctionSlice';
 
 const superAdminSlice = createSlice({
-  name: "superAdmin",
+  name: 'superAdmin',
   initialState: {
     loading: false,
     monthlyRevenue: [],
@@ -107,7 +107,7 @@ export const getMonthlyRevenue = () => async (dispatch) => {
   dispatch(superAdminSlice.actions.requestForMonthlyRevenue());
   try {
     const response = await axios.get(
-      "http://localhost:5000/api/v1/superadmin/monthlyincome",
+      'http://localhost:5000/api/v1/superadmin/monthlyincome',
       { withCredentials: true }
     );
     dispatch(
@@ -125,7 +125,7 @@ export const getAllUsers = () => async (dispatch) => {
   dispatch(superAdminSlice.actions.requestForAllUsers());
   try {
     const response = await axios.get(
-      "http://localhost:5000/api/v1/superadmin/users/getall",
+      'http://localhost:5000/api/v1/superadmin/users/getall',
       { withCredentials: true }
     );
     dispatch(superAdminSlice.actions.successForAllUsers(response.data));
@@ -139,7 +139,7 @@ export const getAllPaymentProofs = () => async (dispatch) => {
   dispatch(superAdminSlice.actions.requestForPaymentProofs());
   try {
     const response = await axios.get(
-      "http://localhost:5000/api/v1/superadmin/paymentproofs/getall",
+      'http://localhost:5000/api/v1/superadmin/paymentproofs/getall',
       { withCredentials: true }
     );
     dispatch(
@@ -194,7 +194,7 @@ export const updatePaymentProof = (id, status, amount) => async (dispatch) => {
     const response = await axios.put(
       `http://localhost:5000/api/v1/superadmin/paymentproof/status/update/${id}`,
       { status, amount },
-      { withCredentials: true, headers: { "Content-Type": "application/json" } }
+      { withCredentials: true, headers: { 'Content-Type': 'application/json' } }
     );
     dispatch(superAdminSlice.actions.successForUpdatePaymentProof());
     toast.success(response.data.message);

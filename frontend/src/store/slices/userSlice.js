@@ -1,9 +1,9 @@
-import { createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
-import { toast } from "react-toastify";
+import { createSlice } from '@reduxjs/toolkit';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const userSlice = createSlice({
-  name: "user",
+  name: 'user',
   initialState: {
     loading: false,
     isAuthenticated: false,
@@ -91,11 +91,11 @@ export const register = (data) => async (dispatch) => {
   dispatch(userSlice.actions.registerRequest());
   try {
     const response = await axios.post(
-      "http://localhost:5000/api/v1/user/register",
+      'http://localhost:5000/api/v1/user/register',
       data,
       {
         withCredentials: true,
-        headers: { "Content-Type": "multipart/form-data" },
+        headers: { 'Content-Type': 'multipart/form-data' },
       }
     );
     dispatch(userSlice.actions.registerSuccess(response.data));
@@ -112,11 +112,11 @@ export const login = (data) => async (dispatch) => {
   dispatch(userSlice.actions.loginRequest());
   try {
     const response = await axios.post(
-      "http://localhost:5000/api/v1/user/login",
+      'http://localhost:5000/api/v1/user/login',
       data,
       {
         withCredentials: true,
-        headers: { "Content-Type": "application/json" },
+        headers: { 'Content-Type': 'application/json' },
       }
     );
     dispatch(userSlice.actions.loginSuccess(response.data));
@@ -132,7 +132,7 @@ export const login = (data) => async (dispatch) => {
 export const logout = () => async (dispatch) => {
   try {
     const response = await axios.get(
-      "http://localhost:5000/api/v1/user/logout",
+      'http://localhost:5000/api/v1/user/logout',
       { withCredentials: true }
     );
     dispatch(userSlice.actions.logoutSuccess());
@@ -148,7 +148,7 @@ export const logout = () => async (dispatch) => {
 export const fetchUser = () => async (dispatch) => {
   dispatch(userSlice.actions.fetchUserRequest());
   try {
-    const response = await axios.get("http://localhost:5000/api/v1/user/me", {
+    const response = await axios.get('http://localhost:5000/api/v1/user/me', {
       withCredentials: true,
     });
     dispatch(userSlice.actions.fetchUserSuccess(response.data.user));
@@ -164,7 +164,7 @@ export const fetchLeaderboard = () => async (dispatch) => {
   dispatch(userSlice.actions.fetchLeaderboardRequest());
   try {
     const response = await axios.get(
-      "http://localhost:5000/api/v1/user/leaderboard",
+      'http://localhost:5000/api/v1/user/leaderboard',
       {
         withCredentials: true,
       }

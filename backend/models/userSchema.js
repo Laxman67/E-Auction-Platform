@@ -1,24 +1,24 @@
-import mongoose from "mongoose";
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
+import mongoose from 'mongoose';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 
 const userSchema = new mongoose.Schema({
   userName: {
     type: String,
-    minLength: [3, "Username must caontain at least 3 characters."],
-    maxLength: [40, "Username cannot exceed 40 characters."],
+    minLength: [3, 'Username must caontain at least 3 characters.'],
+    maxLength: [40, 'Username cannot exceed 40 characters.'],
   },
   password: {
     type: String,
     selected: false,
-    minLength: [8, "Password must caontain at least 8 characters."],
+    minLength: [8, 'Password must caontain at least 8 characters.'],
   },
   email: String,
   address: String,
   phone: {
     type: String,
-    minLength: [11, "Phone Number must caontain exact 11 digits."],
-    maxLength: [11, "Phone Number must caontain exact 11 digits."],
+    minLength: [10, 'Phone Number must contain exact 10 digits.'],
+    maxLength: [10, 'Phone Number must contain exact 10 digits.'],
   },
   profileImage: {
     public_id: {
@@ -45,7 +45,7 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ["Auctioneer", "Bidder", "Super Admin"],
+    enum: ['Auctioneer', 'Bidder', 'Super Admin'],
   },
   unpaidCommission: {
     type: Number,
@@ -65,8 +65,8 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) {
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) {
     next();
   }
   this.password = await bcrypt.hash(this.password, 10);
@@ -78,8 +78,8 @@ userSchema.methods.comparePassword = async function (enteredPassword) {
 
 userSchema.methods.generateJsonWebToken = function () {
   return jwt.sign({ id: this._id }, process.env.JWT_SECRET_KEY, {
-    expiresIn: process.env.JWT_EXPIRE,
+    expiresIn: process.env.JWT_EXPIRES,
   });
 };
 
-export const User = mongoose.model("User", userSchema);
+export const User = mongoose.model('User', userSchema);

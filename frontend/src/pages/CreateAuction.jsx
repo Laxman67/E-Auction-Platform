@@ -1,32 +1,32 @@
-import { createAuction } from "@/store/slices/auctionSlice";
-import React, { useEffect, useState } from "react";
-import DatePicker from "react-datepicker";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import "react-datepicker/dist/react-datepicker.css";
+import { createAuction } from '@/store/slices/auctionSlice';
+import React, { useEffect, useState } from 'react';
+import DatePicker from 'react-datepicker';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import 'react-datepicker/dist/react-datepicker.css';
 
 const CreateAuction = () => {
-  const [image, setImage] = useState("");
-  const [imagePreview, setImagePreview] = useState("");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
-  const [condition, setCondition] = useState("");
-  const [startingBid, setStartingBid] = useState("");
-  const [startTime, setStartTime] = useState("");
-  const [endTime, setEndTime] = useState("");
+  const [image, setImage] = useState('');
+  const [imagePreview, setImagePreview] = useState('');
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [category, setCategory] = useState('');
+  const [condition, setCondition] = useState('');
+  const [startingBid, setStartingBid] = useState('');
+  const [startTime, setStartTime] = useState('');
+  const [endTime, setEndTime] = useState('');
 
   const auctionCategories = [
-    "Electronics",
-    "Furniture",
-    "Art & Antiques",
-    "Jewelry & Watches",
-    "Automobiles",
-    "Real Estate",
-    "Collectibles",
-    "Fashion & Accessories",
-    "Sports Memorabilia",
-    "Books & Manuscripts",
+    'Electronics',
+    'Furniture',
+    'Art & Antiques',
+    'Jewelry & Watches',
+    'Automobiles',
+    'Real Estate',
+    'Collectibles',
+    'Fashion & Accessories',
+    'Sports Memorabilia',
+    'Books & Manuscripts',
   ];
 
   const imageHandler = (e) => {
@@ -45,22 +45,22 @@ const CreateAuction = () => {
   const handleCreateAuction = (e) => {
     e.preventDefault();
     const formData = new FormData();
-    formData.append("image", image);
-    formData.append("title", title);
-    formData.append("description", description);
-    formData.append("category", category);
-    formData.append("condition", condition);
-    formData.append("startingBid", startingBid);
-    formData.append("startTime", startTime);
-    formData.append("endTime", endTime);
+    formData.append('image', image);
+    formData.append('title', title);
+    formData.append('description', description);
+    formData.append('category', category);
+    formData.append('condition', condition);
+    formData.append('startingBid', startingBid);
+    formData.append('startTime', startTime);
+    formData.append('endTime', endTime);
     dispatch(createAuction(formData));
   };
 
   const { isAuthenticated, user } = useSelector((state) => state.user);
   const navigateTo = useNavigate();
   useEffect(() => {
-    if (!isAuthenticated || user.role !== "Auctioneer") {
-      navigateTo("/");
+    if (!isAuthenticated || user.role !== 'Auctioneer') {
+      navigateTo('/');
     }
   }, [isAuthenticated]);
 
@@ -150,7 +150,7 @@ const CreateAuction = () => {
                 showTimeSelect
                 timeFormat="HH:mm"
                 timeIntervals={15}
-                dateFormat={"MMMM d, yyyy h,mm aa"}
+                dateFormat={'MMMM d, yyyy h,mm aa'}
                 className="text-[16px] py-2 bg-transparent border-b-[1px] border-b-stone-500 focus:outline-none w-full"
               />
             </div>
@@ -164,7 +164,7 @@ const CreateAuction = () => {
                 showTimeSelect
                 timeFormat="HH:mm"
                 timeIntervals={15}
-                dateFormat={"MMMM d, yyyy h,mm aa"}
+                dateFormat={'MMMM d, yyyy h,mm aa'}
                 className="text-[16px] py-2 bg-transparent border-b-[1px] border-b-stone-500 focus:outline-none w-full"
               />
             </div>
@@ -180,7 +180,11 @@ const CreateAuction = () => {
               >
                 <div class="flex flex-col items-center justify-center pt-5 pb-6">
                   {imagePreview ? (
-                    <img src={imagePreview} alt={title} className="w-44 h-auto"/>
+                    <img
+                      src={imagePreview}
+                      alt={title}
+                      className="w-44 h-auto"
+                    />
                   ) : (
                     <>
                       <svg
@@ -209,11 +213,18 @@ const CreateAuction = () => {
                     SVG, PNG, JPG or GIF (MAX. 800x400px)
                   </p>
                 </div>
-                <input id="dropzone-file" type="file" class="hidden" onChange={imageHandler}/>
+                <input
+                  id="dropzone-file"
+                  type="file"
+                  class="hidden"
+                  onChange={imageHandler}
+                />
               </label>
             </div>
           </div>
-          <button className="bg-[#D6482B] font-semibold hover:bg-[#b8381e] text-xl transition-all duration-300 py-2 px-4 rounded-md text-white w-[280px] mx-auto lg:w-[640px] my-4">{loading ? "Creating Auction..." : "Create Auction"}</button>
+          <button className="bg-[#D6482B] font-semibold hover:bg-[#b8381e] text-xl transition-all duration-300 py-2 px-4 rounded-md text-white w-[280px] mx-auto lg:w-[640px] my-4">
+            {loading ? 'Creating Auction...' : 'Create Auction'}
+          </button>
         </form>
       </div>
     </article>
